@@ -447,6 +447,21 @@ function showProject(index) {
     dialog.showModal();
     return;
   }
+  // 02. COMFYUI WORKFLOWS CASE STUDY
+  if (p.id === "comfyui-workflows" && p.workflows) {
+    dialogContent.innerHTML = `
+      <div class="cs-header">
+        <p class="eyebrow">${p.number} / CASE STUDY · ${p.category}</p>
+        <h2>${p.title}</h2>
+        <p class="dialog-summary">${p.summary}</p>
+      </div>
+      ${renderComfyWorkflows(p)}
+    `;
+    dialog.scrollTop = 0;
+    dialog.showModal();
+    return;
+  }
+
   // 04. ROAM COFFEE CO. CASE STUDY
   if (p.isRoam && p.sections) {
     const s = p.sections;
@@ -1678,3 +1693,127 @@ renderProjects();
   renderDeck();
   startAuto();
 })();
+function renderComfyWorkflows(project) {
+  if (!project.workflows || !project.workflows.length) return "";
+
+  const metricsHTML = (project.metrics || [])
+    .map(
+      (m) => `
+      <div class="wf-metric-card">
+        <strong>${m.value}</strong>
+        <span>${m.label}</span>
+      </div>
+    `,
+    )
+    .join("");
+
+  const workflowsHTML = project.workflows
+    .map(
+      (wf) => `
+      <article class="workflow-block">
+        <div class="wf-top-bar">
+          <div>
+            <span class="wf-badge">WORKFLOW ${wf.workflowNumber} • ${wf.tag}</span>
+            <h3 class="wf-title">${wf.title}</h3>
+          </div>
+          <a
+            href="${wf.comfyCloudUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wf-cloud-btn"
+          >
+            Open Node Graph in Comfy Cloud ↗
+          </a>
+        </div>
+
+        <div class="wf-ps-grid">
+          <div class="wf-ps-card is-problem">
+            <span class="wf-ps-label">THE PROBLEM</span>
+            <p>${wf.problem}</p>
+          </div>
+          <div class="wf-ps-card is-solution">
+            <span class="wf-ps-label">THE WORKFLOW SOLUTION</span>
+            <p>${wf.solution}</p>
+          </div>
+        </div>
+
+        <div class="wf-architecture-grid">
+          <figure class="wf-graph-card">
+            <img src="${wf.workflowGraphImage}" alt="${wf.title} ComfyUI node graph" loading="lazy" />
+            <figcaption>Comfy Cloud Node Graph</figcaption>
+          </figure>
+
+          <figure class="wf-input-card">
+            <img src="${wf.inputProductImage}" alt="${wf.inputCaption}" loading="lazy" />
+            <figcaption>${wf.inputCaption}</figcaption>
+          </figure>
+        </div>
+
+        <div class="wf-section-subhead">NODES & PIPELINE ARCHITECTURE</div>
+        <div class="wf-nodes-strip">
+          ${(wf.nodesUsed || [])
+            .map(
+              (step) => `
+              <div class="wf-node-pill">
+                <strong>${step.node}</strong>
+                <span>${step.detail}</span>
+              </div>
+            `,
+            )
+            .join("")}
+        </div>
+
+        ${
+          wf.prompts?.length
+            ? `
+          <details class="wf-prompts-drawer">
+            <summary>View Structured Positive & Negative Prompts (${wf.prompts.length} Campaign Variants)</summary>
+            <div class="wf-prompts-list">
+              ${wf.prompts
+                .map(
+                  (pr) => `
+                  <div class="wf-prompt-item">
+                    <strong>${pr.label}</strong>
+                    <p><span class="wf-ptag is-pos">POSITIVE</span> ${pr.positive}</p>
+                    ${
+                      pr.negative
+                        ? `<p><span class="wf-ptag is-neg">NEGATIVE</span> ${pr.negative}</p>`
+                        : ""
+                    }
+                  </div>
+                `,
+                )
+                .join("")}
+            </div>
+          </details>
+        `
+            : ""
+        }
+
+        <div class="wf-section-subhead">GENERATED CAMPAIGN OUTPUTS (1024×1280 · 4:5)</div>
+        <div class="wf-outputs-grid ${wf.outputs.length === 4 ? "is-four" : ""}">
+          ${wf.outputs
+            .map(
+              (out) => `
+              <figure class="wf-output-card">
+                <img src="${out.image}" alt="${out.title}" loading="lazy" />
+                <figcaption><strong>${out.title}</strong> · ${out.caption}</figcaption>
+              </figure>
+            `,
+            )
+            .join("")}
+        </div>
+      </article>
+    `,
+    )
+    .join("");
+
+  return `
+    <section class="comfy-case-study">
+      ${metricsHTML ? `<div class="wf-metrics-bar">${metricsHTML}</div>` : ""}
+      <div class="workflows-stack">
+        ${workflowsHTML}
+      </div>
+    </section>
+  `;
+}

@@ -224,6 +224,417 @@ const portfolio = {
       },
     },
     {
+      id: "comfyui-workflows",
+      title: "ComfyUI Workflows",
+      subtitle: "Node-Based AI Production & Brand Fidelity Pipelines",
+      category: "AI Design • Node Architecture • Visual Systems",
+      year: "2026",
+      role: "AI Designer & Visual Systems Architect",
+      tools: [
+        "ComfyUI",
+        "Qwen-Image-Edit 2511",
+        "BiRefNet",
+        "RMBG-2.0",
+        "Lightning LoRA",
+        "Photoshop",
+      ],
+      summary:
+        "Reproducible node-based generative pipelines engineered for zero-drift label & geometry fidelity, human-in-context ergonomics, and multi-aspect commercial campaign production.",
+      metrics: [
+        { value: "5x", label: "Faster Campaign Output" },
+        { value: "100%", label: "Product & Geometry Fidelity" },
+        { value: "3", label: "Production Node Graphs" },
+      ],
+      coverImage: "afterhours/cover.png",
+      workflows: [
+        {
+          workflowNumber: "01",
+          title: "After Hours — Luxury Fragrance Campaign",
+          tag: "Glass Refraction • Typography & Lighting Control",
+          comfyCloudUrl: "https://cloud.comfy.org/?share=725076bdcd66",
+          problem:
+            "Standard AI image tools warp engraved serif bottle typography, distort amber glass refraction, and create floating edges when placing transparent luxury perfume bottles onto new surfaces.",
+          solution:
+            "Engineered a single-pass Qwen-Image-Edit 2511 + Lightning LoRA pipeline locked to the base 50 ML studio bottle, paired with BiRefNet alpha-matte extraction and mask QA to preserve crisp gold lettering, wood-cap grain, and authentic surface shadows across three lighting moods.",
+          nodesUsed: [
+            {
+              node: "Qwen-Image-Edit 2511 + Lightning LoRA",
+              detail:
+                "Instruction-driven scene relighting with structured editorial art-direction prompts and strict negative constraints to prevent label or glass drift.",
+            },
+            {
+              node: "Output Aspect Ratio (1024×1280 / 4:5)",
+              detail:
+                "Standardizes vertical campaign framing with clean top negative space reserved for luxury editorial typography.",
+            },
+            {
+              node: "BiRefNet-General Alpha Extraction & Mask QA",
+              detail:
+                "Generates a clean foreground silhouette matte (`Mask Preview`) to verify edge sharpness and contact shadow grounding.",
+            },
+          ],
+          prompts: [
+            {
+              label: "01 — Golden Hour (Travertine Stone Plinth)",
+              positive:
+                "Refined minimalist luxury fragrance editorial photograph of this exact 'AFTER HOURS' amber eau de parfum bottle. The bottle stands on a single broad, flat, level warm ivory travertine pedestal with soft directional natural sunlight casting architectural shadows and warm amber caustic light. Negative space above for headline, vertical 4:5.",
+              negative:
+                "staircase, stepped platform, duplicate bottles, warped text, floating product, weak surface contact, watermark, artificial-looking shadows, white fringe.",
+            },
+            {
+              label: "02 — Midnight Amber (Moody Slate Studio)",
+              positive:
+                "Luxury dark editorial fragrance campaign featuring the exact 'AFTER HOURS' amber glass bottle with dark wood cap on a rough dark charcoal slate slab. Deep shadow backdrop with warm amber rim glow illuminating the liquid and gold collar, vertical 4:5.",
+              negative:
+                "distorted serif typography, altered bottle shape, harsh reflections, cluttered props, low resolution, artifacts.",
+            },
+            {
+              label: "03 — Architectural Editorial (Limestone Arches)",
+              positive:
+                "High-fashion architectural fragrance still life of the exact 'AFTER HOURS' bottle set before sculptural curved pale limestone arches and veined marble forms in soft diffused daylight, restrained sand and ivory palette, vertical 4:5.",
+              negative:
+                "text overlays, crooked bottle, floating base, plastic glare, oversaturated colors, extra objects.",
+            },
+          ],
+          workflowGraphImage: "afterhours/Ishwari - Portfolio.png",
+          inputProductImage: "afterhours/product.png",
+          inputCaption: "Base Studio Input — AFTER HOURS 50 ML",
+          outputs: [
+            {
+              title: "01 — Golden Hour",
+              caption:
+                "Warm directional sunlight & architectural shadows on travertine",
+              image: "afterhours/1.png",
+            },
+            {
+              title: "02 — Midnight Amber",
+              caption:
+                "Moody dark studio backdrop with warm amber rim glow on slate",
+              image: "afterhours/2.png",
+            },
+            {
+              title: "03 — Architectural Editorial",
+              caption:
+                "Sculptural limestone arches & soft daylight marble textures",
+              image: "afterhours/3.png",
+            },
+          ],
+        },
+        {
+          workflowNumber: "02",
+          title: "Ergonomic Chair — Human-in-Context Ad Campaign",
+          tag: "Human-Product Interaction • Occlusion & Ergonomic Fidelity",
+          comfyCloudUrl: "https://cloud.comfy.org/?share=66c1d02567b4",
+          problem:
+            "Generative models frequently distort complex industrial furniture—warping breathable mesh weaves, 5-star aluminum caster bases, and armrest geometry—or produce floating/clipping limbs whenever human models sit inside a product.",
+          solution:
+            "Built a 3-branch parallel Qwen-Image-Edit 2511 + Lightning LoRA workflow conditioned on a single white-mesh ergonomic chair reference, paired with RMBG-2.0 silhouette verification and anatomically grounded negative guardrails to produce three inclusive lifestyle ads in one batch.",
+          nodesUsed: [
+            {
+              node: "Load Image + RMBG-2.0 Mask Verification",
+              detail:
+                "Extracts a high-precision alpha silhouette of the ergonomic mesh chair to anchor lumbar curvature, armrests, and 5-star caster wheels.",
+            },
+            {
+              node: "3× Parallel Qwen-Image-Edit 2511 + Lightning LoRA",
+              detail:
+                "Executes three simultaneous 1024×1280 (4:5) campaign branches sharing product conditioning while varying talent, posture, and environment.",
+            },
+            {
+              node: "Anatomical & Geometric Negative Guardrails",
+              detail:
+                "Blocks floating/clipping limbs, extra chair legs, warped mesh grids, duplicate chairs, and broken caster geometry.",
+            },
+          ],
+          prompts: [
+            {
+              label: "01 — Comfort in Every Curve (Studio Blue-Grey)",
+              positive:
+                "Editorial lifestyle furniture advertisement using the exact white-grey ergonomic mesh office chair in the reference image. A confident woman sits naturally in the chair, back supported against the tall grey mesh headrest and backrest, forearms resting on armrests, knees bent at 90 degrees and feet flat on the floor. Soft blue-grey studio gradient, diffused key light, vertical 4:5.",
+              negative:
+                "duplicate chair, extra armrests, floating person, person clipping through chair, warped mesh, deformed chair geometry, floating casters, extra limbs, distorted hands.",
+            },
+            {
+              label: "02 — Made for Real Workdays (Warm Sand Studio)",
+              positive:
+                "Commercial lifestyle advertisement featuring the exact white-frame ergonomic mesh chair from the reference image. A smiling bearded man in smart-casual attire sits upright with full back contact against the breathable grey mesh lumbar support, hands on armrests, feet planted on the warm beige studio floor, vertical 4:5.",
+              negative:
+                "extra chair legs, broken caster wheels, deformed backrest, floating body, clipping arms, altered frame color.",
+            },
+            {
+              label: "03 — Comfort That Fits You (Modern Home Office)",
+              positive:
+                "Side-three-quarter editorial campaign shot of the exact white ergonomic mesh office chair in a sunlit contemporary home workspace with a warm oak desk, books, and ceramic mugs. A woman sits with natural ergonomic posture showing lumbar curve and headrest alignment, vertical 4:5.",
+              negative:
+                "crooked desk, distorted chair proportions, missing lumbar support, extra wheels, text overlays, watermark.",
+            },
+          ],
+          workflowGraphImage: "chair workflow/Ishwari - Portfolio (1).png",
+          inputProductImage: "chair workflow/product.png",
+          inputCaption: "Base Studio Product Input — Ergonomic Mesh Chair",
+          outputs: [
+            {
+              title: "01 — Comfort in Every Curve",
+              caption:
+                "Inclusive studio campaign • Blue-grey backdrop & natural seating posture",
+              image: "chair workflow/Product lifestyle 01.png",
+            },
+            {
+              title: "02 — Made for Real Workdays",
+              caption:
+                "Warm sand studio portrait • Full lumbar & 5-star caster fidelity",
+              image: "chair workflow/product lifestyle 02.png",
+            },
+            {
+              title: "03 — Comfort That Fits You",
+              caption:
+                "Side-profile home office lifestyle • Ergonomic spine & headrest fit",
+              image: "chair workflow/product lifestyle 03.png",
+            },
+          ],
+        },
+        {
+          workflowNumber: "03",
+          title: "Sculpted Lounge Chair — Architectural & Lifestyle Suite",
+          tag: "Interior Staging • Upholstery Texture & Leg Geometry Lock",
+          comfyCloudUrl: "https://cloud.comfy.org/?share=4ffede394e28",
+          problem:
+            "Furniture e-commerce teams need both clean architectural set-piece shots and lived-in human lifestyle scenes from a single studio SKU—without altering cream boucle/leather upholstery seams, curved barrel silhouette, or tapered walnut leg angles.",
+          solution:
+            "Designed a multi-branch Qwen-Image-Edit 2511 + Lightning LoRA interior staging graph with RMBG-2.0 mask QA and tailored camera-angle conditioning, generating four cohesive campaign deliverables (2 human-in-context living spaces + 2 architectural & sunlit room vignettes) from one studio chair cutout.",
+          nodesUsed: [
+            {
+              node: "Load Image + RMBG-2.0 Silhouette Lock",
+              detail:
+                "Isolates the curved cream upholstered armchair and four tapered walnut legs to preserve exact seam stitching and leg stance across scenes.",
+            },
+            {
+              node: "Multi-Branch Qwen-Image-Edit 2511 + Lightning LoRA",
+              detail:
+                "Generates synchronized 4:5 editorial variations spanning warm residential living rooms, sunlit window corners, and minimalist architectural arches.",
+            },
+            {
+              node: "Interior Perspective & Shadow Calibration",
+              detail:
+                "Matches floor-plane perspective, soft window blinds light patterns, and natural under-chair contact shadows without floating.",
+            },
+          ],
+          prompts: [
+            {
+              label: "01 — The Art of Unwinding (Warm Living Room Lifestyle)",
+              positive:
+                "Modern lifestyle interior photograph featuring the exact cream upholstered curved lounge chair with tapered dark wood legs from the reference image. A smiling woman in relaxed neutral knitwear sits comfortably inside the chair in a sunlit contemporary living room with built-in shelving, woven rug, and ceramic mug on a foreground coffee table, vertical 4:5.",
+              negative:
+                "altered chair silhouette, extra legs, warped upholstery seams, floating feet, unnatural posture, distorted face, harsh shadows.",
+            },
+            {
+              label: "02 — Sculpted Simplicity (Minimalist Arch Set)",
+              positive:
+                "Editorial furniture campaign photograph of the exact cream barrel lounge chair with tapered walnut legs placed in a serene warm taupe architectural space with a curved plaster archway and stone floor, soft angled studio sunlight casting gentle shadows, vertical 4:5.",
+              negative:
+                "duplicate chair, crooked legs, deformed cushion, cluttered props, text overlay, artificial HDR.",
+            },
+            {
+              label: "03 — A Seat of Your Own (Sunlit Window Corner)",
+              positive:
+                "Warm minimalist home interior shot of the exact cream upholstered armchair beside a sunlit window and round wooden side table with a matte ceramic vase, soft morning window light across plaster walls and herringbone oak flooring, vertical 4:5.",
+              negative:
+                "changed chair color, missing wood legs, floating furniture, distorted perspective, watermark.",
+            },
+            {
+              label: "04 — Fireside Calm (Editorial Living Suite)",
+              positive:
+                "Luxury interior lifestyle portrait of a woman seated naturally with crossed legs in the exact cream curved lounge chair with tapered wood legs, set in a calm neutral living room with a stone fireplace, sideboard, and soft window light, vertical 4:5.",
+              negative:
+                "clipping limbs, extra chair legs, distorted hands, warped background architecture, low resolution.",
+            },
+          ],
+          workflowGraphImage: "sofa workflow/Ishwari - Portfolio (2).png",
+          inputProductImage: "sofa workflow/Product.jpg",
+          inputCaption: "Base Studio SKU — Cream Upholstered Lounge Chair",
+          outputs: [
+            {
+              title: "01 — The Art of Unwinding",
+              caption:
+                "Warm living room lifestyle • Natural seating & interior depth",
+              image:
+                "sofa workflow/Sofa_Ad_Studio_Final_Sofa_Ad_01_The_Art_of_Unwinding_00001.png",
+            },
+            {
+              title: "02 — Sculpted Simplicity",
+              caption:
+                "Minimalist architectural arch set • Clean silhouette & shadow study",
+              image:
+                "sofa workflow/Sofa_Ad_Studio_Final_Sofa_Ad_02_Sculpted_Simplicity_00001.png",
+            },
+            {
+              title: "03 — A Seat of Your Own",
+              caption:
+                "Sunlit window corner • Morning light & herringbone oak staging",
+              image:
+                "sofa workflow/Sofa_Ad_Studio_Final_Sofa_Ad_03_A_Seat_of_Your_Own_00001.png",
+            },
+            {
+              title: "04 — Fireside Calm",
+              caption:
+                "Editorial living suite • Human-in-context posture & upholstery lock",
+              image:
+                "sofa workflow/Chair_Ad_Studio_Final_Chair_Ad_01_Comfort_In_Every_Curve_00001 (1).png",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      image: "After hours/extra 5.png",
+      title: "After Hours",
+      category: "Luxury Fragrance / Campaign Direction / Art & Packaging World",
+      visualTitle: "AFTER<br>HOURS",
+      visualStyle: "sans",
+      label: "SOME JOURNEYS BEGIN WHEN THE DAY ENDS",
+      corner: "☾",
+      summary:
+        "An executive campaign direction and luxury packaging world for After Hours—translating the quiet transition from golden dusk into nocturnal ritual through architectural travertine, etched Mediterranean landscapes, and warm amber glass.",
+      isAfterHours: true,
+      sections: {
+        // PAGE 01: Hero Campaign Key Visual & Strategic Thesis
+        hero: {
+          tag: "01 / CAMPAIGN KEY VISUAL & POSITIONING",
+          heading: "Some Journeys Begin When the Day Ends.",
+          tagline: "FRAGRANCES FOR WHAT COMES NEXT",
+          description:
+            "Rather than relying on dark, neon-lit nightlife clichés, After Hours captures the sensory threshold of dusk—warm wind through sheer linen, sun-baked limestone arches, and the lingering warmth of vanilla, amber, jasmine, and aged woods.",
+          heroImage: "After hours/After Hours by the Sea.png",
+          caption:
+            "Hero Campaign Key Visual — Eau de Parfum 50 ml (Vanilla · Amber · Jasmine · Woods)",
+        },
+        // PAGE 02: Strategic Challenge & Creative Territory
+        strategy: {
+          tag: "02 / STRATEGIC CHALLENGE & CREATIVE TERRITORY",
+          challenge:
+            "Modern luxury fragrance campaigns often polarize into sterile clinical minimalism or loud, over-saturated club aesthetics. How do you craft an evening fragrance world that feels intimate, architectural, and timelessly wearable?",
+          territory:
+            "Golden-Hour Escapism & Tactile Heritage: Pairing classical engraved architectural illustrations on textured cotton paper with weighty walnut-wood caps, gold collars, and glowing amber flacons.",
+          pillars: [
+            {
+              title: "Visual Language",
+              detail:
+                "Sun-drenched travertine stone, billowing silk drapery, and chiaroscuro dusk shadows.",
+            },
+            {
+              title: "Tactile Packaging",
+              detail:
+                "Debossed espresso & sand cartons featuring fine-line Mediterranean villa engravings.",
+            },
+            {
+              title: "Verbal Identity",
+              detail:
+                "Poetic, unhurried copy lines: 'Different moments. Same After Hours.' & 'For every journey ahead.'",
+            },
+          ],
+        },
+        // PAGE 03: Complete Product Line & Discovery Architecture
+        productLine: {
+          tag: "03 / PRODUCT ARCHITECTURE & PACKAGING SYSTEM",
+          heading: "A Cohesive Multi-Format Fragrance Wardrobe",
+          description:
+            "Engineered a unified packaging architecture scaling from the flagship 50 ml Extrait & Eau de Parfum to travel and layering formats—anchored by the 5-scent Discovery Set (01 The Original, 02 The Escape, 03 The Midnight, 04 The Oasis, 05 The Noir).",
+          featuredSet: {
+            src: "After hours/discovery-set.png",
+            caption:
+              "Eau de Parfum Discovery Set — 'Different moments. Same After Hours.' (5 × 10 ml curated vials)",
+          },
+          skus: [
+            {
+              src: "After hours/Perfume 1.png",
+              title: "Extrait de Parfum (50 ml)",
+              desc: "Deep espresso textured carton with gold foil serif typography and walnut cap.",
+            },
+            {
+              src: "After hours/travel-spray.png",
+              title: "Eau de Parfum Travel Spray (10 ml)",
+              desc: "Slim cylindrical amber flacon with brushed gold atomizer and walnut cap.",
+            },
+            {
+              src: "After hours/body-mist.png",
+              title: "Fine Body Mist (100 ml)",
+              desc: "Elongated glass silhouette styled with botanical olive leaves on porous limestone.",
+            },
+          ],
+        },
+        // PAGE 04: Olfactory & Botanical Still-Life Direction
+        sensory: {
+          tag: "04 / OLFACTORY & BOTANICAL STILL LIFE",
+          heading: "Visualizing Notes of Vanilla, Amber & Driftwood",
+          description:
+            "Macro ingredient compositions translate invisible scent notes into visceral textures—from raw Madagascar vanilla pods dripping golden resin and white orchid blooms to weathered driftwood and sun-refracted glass.",
+          items: [
+            {
+              src: "After hours/vanilla-elixir.png",
+              caption:
+                "Key Note Study: Raw vanilla bean, golden nectar, white jasmine & spiced pods",
+            },
+            {
+              src: "After hours/driftwood.png",
+              caption:
+                "Base Note Study: Sculptural aged driftwood & warm amber refraction",
+            },
+            {
+              src: "After hours/bottle-angled.png",
+              caption:
+                "Architectural Light Study: Travertine corner shadow & caustic glass glow",
+            },
+            {
+              src: "After hours/bottle-hero.png",
+              caption:
+                "Signature Flacon Portrait: Heavy square glass, gold neck & fluted walnut cap",
+            },
+          ],
+        },
+        // PAGE 05: Retail Boutique, Print Collateral & OOH Rollout
+        brandWorld: {
+          tag: "05 / RETAIL EXPERIENCE & OOH ROLLOUT",
+          heading: "From Boutique Architecture to Street-Level OOH",
+          description:
+            "Extending the campaign across physical touchpoints—including monolithic limestone retail displays, illuminated arched shelving, debossed stationery cards, ribboned shopping bags, and evening street posters.",
+          boardImage: "After hours/brand-universe.png",
+          caption:
+            "360° Brand Ecosystem — Flagship Boutique Interior, Packaging Collateral, Engraved Cap Detail & Evening OOH",
+        },
+        // PAGE 06: Extended Campaign Rollout (Slots for your remaining 7–8 images)
+        extendedGallery: {
+          tag: "06 / EXTENDED CAMPAIGN & EDITORIAL ASSETS",
+          heading: "Additional Campaign Frames & Art Direction",
+          items: [
+            {
+              src: "After hours/extra 1.png",
+              caption: "Campaign Frame 01",
+            },
+            {
+              src: "After hours/extra 2.png",
+              caption: "Campaign Frame 02",
+            },
+            {
+              src: "After hours/extra 3.png",
+              caption: "Campaign Frame 03",
+            },
+            {
+              src: "After hours/extra 4.png",
+              caption: "Campaign Frame 04",
+            },
+            {
+              src: "After hours/extra 5.png",
+              caption: "Campaign Frame 05",
+            },
+            {
+              src: "After hours/extra 6.png",
+              caption: "Campaign Frame 06",
+            },
+          ],
+        },
+      },
+    },
+    {
       number: "02",
       image: "meesho/images/meesho logo.png",
       title: "Meesho Growth",
@@ -866,155 +1277,6 @@ const portfolio = {
             alt: "Post-Delivery Retention Loop & Complete the Look UI",
             ctaLabel: "Back to Top ↑",
           },
-        },
-      },
-    },
-    {
-      image: "After hours/extra 5.png",
-      title: "After Hours",
-      category: "Luxury Fragrance / Campaign Direction / Art & Packaging World",
-      visualTitle: "AFTER<br>HOURS",
-      visualStyle: "sans",
-      label: "SOME JOURNEYS BEGIN WHEN THE DAY ENDS",
-      corner: "☾",
-      summary:
-        "An executive campaign direction and luxury packaging world for After Hours—translating the quiet transition from golden dusk into nocturnal ritual through architectural travertine, etched Mediterranean landscapes, and warm amber glass.",
-      isAfterHours: true,
-      sections: {
-        // PAGE 01: Hero Campaign Key Visual & Strategic Thesis
-        hero: {
-          tag: "01 / CAMPAIGN KEY VISUAL & POSITIONING",
-          heading: "Some Journeys Begin When the Day Ends.",
-          tagline: "FRAGRANCES FOR WHAT COMES NEXT",
-          description:
-            "Rather than relying on dark, neon-lit nightlife clichés, After Hours captures the sensory threshold of dusk—warm wind through sheer linen, sun-baked limestone arches, and the lingering warmth of vanilla, amber, jasmine, and aged woods.",
-          heroImage: "After hours/After Hours by the Sea.png",
-          caption:
-            "Hero Campaign Key Visual — Eau de Parfum 50 ml (Vanilla · Amber · Jasmine · Woods)",
-        },
-        // PAGE 02: Strategic Challenge & Creative Territory
-        strategy: {
-          tag: "02 / STRATEGIC CHALLENGE & CREATIVE TERRITORY",
-          challenge:
-            "Modern luxury fragrance campaigns often polarize into sterile clinical minimalism or loud, over-saturated club aesthetics. How do you craft an evening fragrance world that feels intimate, architectural, and timelessly wearable?",
-          territory:
-            "Golden-Hour Escapism & Tactile Heritage: Pairing classical engraved architectural illustrations on textured cotton paper with weighty walnut-wood caps, gold collars, and glowing amber flacons.",
-          pillars: [
-            {
-              title: "Visual Language",
-              detail:
-                "Sun-drenched travertine stone, billowing silk drapery, and chiaroscuro dusk shadows.",
-            },
-            {
-              title: "Tactile Packaging",
-              detail:
-                "Debossed espresso & sand cartons featuring fine-line Mediterranean villa engravings.",
-            },
-            {
-              title: "Verbal Identity",
-              detail:
-                "Poetic, unhurried copy lines: 'Different moments. Same After Hours.' & 'For every journey ahead.'",
-            },
-          ],
-        },
-        // PAGE 03: Complete Product Line & Discovery Architecture
-        productLine: {
-          tag: "03 / PRODUCT ARCHITECTURE & PACKAGING SYSTEM",
-          heading: "A Cohesive Multi-Format Fragrance Wardrobe",
-          description:
-            "Engineered a unified packaging architecture scaling from the flagship 50 ml Extrait & Eau de Parfum to travel and layering formats—anchored by the 5-scent Discovery Set (01 The Original, 02 The Escape, 03 The Midnight, 04 The Oasis, 05 The Noir).",
-          featuredSet: {
-            src: "After hours/discovery-set.png",
-            caption:
-              "Eau de Parfum Discovery Set — 'Different moments. Same After Hours.' (5 × 10 ml curated vials)",
-          },
-          skus: [
-            {
-              src: "After hours/Perfume 1.png",
-              title: "Extrait de Parfum (50 ml)",
-              desc: "Deep espresso textured carton with gold foil serif typography and walnut cap.",
-            },
-            {
-              src: "After hours/travel-spray.png",
-              title: "Eau de Parfum Travel Spray (10 ml)",
-              desc: "Slim cylindrical amber flacon with brushed gold atomizer and walnut cap.",
-            },
-            {
-              src: "After hours/body-mist.png",
-              title: "Fine Body Mist (100 ml)",
-              desc: "Elongated glass silhouette styled with botanical olive leaves on porous limestone.",
-            },
-          ],
-        },
-        // PAGE 04: Olfactory & Botanical Still-Life Direction
-        sensory: {
-          tag: "04 / OLFACTORY & BOTANICAL STILL LIFE",
-          heading: "Visualizing Notes of Vanilla, Amber & Driftwood",
-          description:
-            "Macro ingredient compositions translate invisible scent notes into visceral textures—from raw Madagascar vanilla pods dripping golden resin and white orchid blooms to weathered driftwood and sun-refracted glass.",
-          items: [
-            {
-              src: "After hours/vanilla-elixir.png",
-              caption:
-                "Key Note Study: Raw vanilla bean, golden nectar, white jasmine & spiced pods",
-            },
-            {
-              src: "After hours/driftwood.png",
-              caption:
-                "Base Note Study: Sculptural aged driftwood & warm amber refraction",
-            },
-            {
-              src: "After hours/bottle-angled.png",
-              caption:
-                "Architectural Light Study: Travertine corner shadow & caustic glass glow",
-            },
-            {
-              src: "After hours/bottle-hero.png",
-              caption:
-                "Signature Flacon Portrait: Heavy square glass, gold neck & fluted walnut cap",
-            },
-          ],
-        },
-        // PAGE 05: Retail Boutique, Print Collateral & OOH Rollout
-        brandWorld: {
-          tag: "05 / RETAIL EXPERIENCE & OOH ROLLOUT",
-          heading: "From Boutique Architecture to Street-Level OOH",
-          description:
-            "Extending the campaign across physical touchpoints—including monolithic limestone retail displays, illuminated arched shelving, debossed stationery cards, ribboned shopping bags, and evening street posters.",
-          boardImage: "After hours/brand-universe.png",
-          caption:
-            "360° Brand Ecosystem — Flagship Boutique Interior, Packaging Collateral, Engraved Cap Detail & Evening OOH",
-        },
-        // PAGE 06: Extended Campaign Rollout (Slots for your remaining 7–8 images)
-        extendedGallery: {
-          tag: "06 / EXTENDED CAMPAIGN & EDITORIAL ASSETS",
-          heading: "Additional Campaign Frames & Art Direction",
-          items: [
-            {
-              src: "After hours/extra 1.png",
-              caption: "Campaign Frame 01",
-            },
-            {
-              src: "After hours/extra 2.png",
-              caption: "Campaign Frame 02",
-            },
-            {
-              src: "After hours/extra 3.png",
-              caption: "Campaign Frame 03",
-            },
-            {
-              src: "After hours/extra 4.png",
-              caption: "Campaign Frame 04",
-            },
-            {
-              src: "After hours/extra 5.png",
-              caption: "Campaign Frame 05",
-            },
-            {
-              src: "After hours/extra 6.png",
-              caption: "Campaign Frame 06",
-            },
-          ],
         },
       },
     },
